@@ -1,0 +1,38 @@
+Package: extrafrail
+Type: Package
+Title: Estimation and Additional Tools for Alternative Shared Frailty
+        Models
+Version: 1.14
+Date: 2025-08-24
+Authors@R: c(person("Diego", "Gallardo", role = c("aut","cre"), email = "dgallardo@ubiobio.cl"),
+	person("Marcelo", "Bourguignon", role = "aut", email = "m.p.bourguignon@gmail.com"),
+	person("John","Santib<c3><a1><c3><b1>ez",role="ctb", email="john.santibanez.15@alumnos.uda.cl"),
+	person("Gilbert","Kiprotich",role="ctb",email="gilbert.kiprotich@stat.uni-muenchen.de"),
+	person("Pedro","Ramos",role="ctb",email="pedro.ramos@mat.uc.cl"),
+	person("Thomas","Augustin",role="ctb",email="thomas.augustin@stat.uni-muenchen.de"),
+	person("Zohreh","Mohammadi",role="ctb",email="mohammadi_6111@yahoo.com"))
+Maintainer: Diego Gallardo <dgallardo@ubiobio.cl>
+Description: Provide estimation and data generation tools for new multivariate frailty models.
+             This version includes the gamma, inverse Gaussian, weighted Lindley, Birnbaum-Saunders,
+	     truncated normal, mixture of inverse Gaussian, mixture of Birnbaum-Saunders, 
+             generalized exponential and Jorgensen-Seshadri-Whitmore as the distribution for
+             frailty terms. For the basal model, it is considered a parametric approach based 
+             on the exponential, Weibull and the piecewise exponential distributions as well as a 
+             semiparametric approach. For details, see Gallardo et al. (2024) <doi:10.1007/s11222-024-10458-w>,
+             Gallardo et al. (2025) <doi:10.1002/bimj.70044>, Kiprotich et al. (2025) <doi:10.1177/09622802251338984>
+             and Gallardo et al. (2025) <doi:10.1038/s41598-025-15903-y>.
+Depends: R (>= 4.0.0), stats
+Imports: survival, pracma, expint, msm
+Suggests: frailtyHL
+License: GPL (>= 2)
+NeedsCompilation: no
+Packaged: 2025-08-24 17:16:17 UTC; Diego
+Author: Diego Gallardo [aut, cre],
+  Marcelo Bourguignon [aut],
+  John Santib<c3><a1><c3><b1>ez [ctb],
+  Gilbert Kiprotich [ctb],
+  Pedro Ramos [ctb],
+  Thomas Augustin [ctb],
+  Zohreh Mohammadi [ctb]
+Repository: CRAN
+Date/Publication: 2025-08-24 23:10:14 UTC
