@@ -1,32 +1,39 @@
-baseCH <-
+## baseline cumulative hazard Lambda0(t) of a fitted model (internal; available to
+## the user through predict(..., baseline = TRUE))
+.baseCH <-
 function(t, fit)
 {
 if(!inherits(fit,"extrafrail")) stop("fit must be an object of extrafrail class")
 if(!is.numeric(t)) stop("t must be a numeric vector")
 t<-as.vector(t)
 t[which(t<0)]=0
+cf<-fit$coefficients
 if(fit$dist=="np")
 {
 Lambda0<-fit$Lambda0
-ind.min<-function(t0, time) min(which(time>=t0))
-tt=Lambda0[,1]
-t[which(t>max(tt))]=max(tt)
-ss=Lambda0[,2][unlist(lapply(t, ind.min, time=tt))]
+## right-continuous step function, equal to 0 before the first time
+ss=c(0, Lambda0[,2])[findInterval(t, Lambda0[,1])+1]
 }
 if(fit$dist=="weibull")
 {
-lambda<-fit$coefficients[length(fit$coefficients)-2:1]
-ss=lambda[1]*t^lambda[2]
+ss=cf["lambda"]*t^cf["rho"]
+}
+if(fit$dist=="gompertz")
+{
+ss=cf["lambda"]*expm1(cf["rho"]*t)/cf["rho"]
+}
+if(fit$dist=="loglogistic")
+{
+ss=log1p(cf["lambda"]*t^cf["rho"])
 }
 if(fit$dist=="exponential")
 {
-lambda<-fit$coefficients[length(fit$coefficients)-1]
-ss=lambda[1]*t
+ss=cf["lambda"]*t
 }
 if(fit$dist=="pe")
 {
-lambda<-fit$coefficients[length(fit$coefficients)-length(fit$part):1]
+lambda<-cf[paste("lambda", 1:length(fit$part), sep="")]
 ss=-ppexp(t, rate=lambda, t=fit$part, lower.tail=FALSE, log.p=TRUE)
 }
-ss
+as.numeric(ss)
 }

@@ -1,4 +1,12 @@
-baseCH           Computes the baseline cumulative hazard function.
-frailty.fit      Fitted different shared frailty models
-rWL              Generated random variables from the weighted Lindley distribution.
-tools.extrafrail Print a summary for a object of the "extrafrail" class.
+extrafrail-methods  Methods for extrafrail objects: coef, vcov, logLik (AIC, BIC),
+                    nobs, confint (profile likelihood for theta) and predict
+                    (frailties, linear predictor, cumulative hazard, conditional
+                    and marginal survival, baseline functions).
+frailty.fit         Fit shared frailty models via the ECME algorithm.
+frailty.fit.all     Fit all the frailty models of the package to the same data
+                    and compare them (AIC, BIC).
+rWL                 Generate random variables from the weighted Lindley
+                    distribution.
+simfrail            Simulate clustered survival data from the shared frailty
+                    models of the package.
+tools.extrafrail    Print and summary methods for extrafrail objects.

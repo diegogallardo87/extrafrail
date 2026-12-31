@@ -3,6 +3,7 @@
 summary.extrafrail <- function (object, ...) 
 {
     asterisk <- function(x) {
+        if (is.na(x)) return(" ")
         if (x > 0.1) {
             ast = " "
         }
@@ -29,10 +30,10 @@ summary.extrafrail <- function (object, ...)
         return(ast)
     }
     tt <- cbind(object$coefficients, object$se, exp(object$coefficients), 
-        object$coefficients/object$se, pnorm(abs(object$coefficients/object$se), 
+        object$coefficients/object$se, 2 * pnorm(abs(object$coefficients/object$se), 
             lower.tail = FALSE))
     ast = sapply(tt[, 5], FUN = asterisk)
-    tt = data.frame(round(tt, 5), ast)
+    tt = data.frame(signif(tt, 5), ast)
     colnames(tt) <- c("coef", "s.e.", "exp(coef)", "z value", 
         "Pr(>|z|)", "")
     uni <- all(as.numeric(names(table(table(object$id)))) == 
@@ -191,6 +192,57 @@ summary.extrafrail <- function (object, ...)
                   ifelse(object$dist == "pe", "piecewise exponential", 
                     object$dist)), " survival function\n", sep = "")
     }
+    if (object$dist.frail == "WSH") {
+        if (uni) 
+            cat("Univariate weighted Shranker frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (bi) 
+            cat("Bivariate weighted Shranker frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (!uni & !bi) 
+            cat("Multivariate weighted Shranker frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+    }
+    if (object$dist.frail == "WSU") {
+        if (uni) 
+            cat("Univariate weighted Sujatha frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (bi) 
+            cat("Bivariate weighted Sujatha frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (!uni & !bi) 
+            cat("Multivariate weighted Sujatha frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+    }
+    if (object$dist.frail == "WAK") {
+        if (uni) 
+            cat("Univariate weighted Akash frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (bi) 
+            cat("Bivariate weighted Akash frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+        if (!uni & !bi) 
+            cat("Multivariate weighted Akash frailty model with\n", 
+                ifelse(object$dist == "np", "non-parametric", 
+                  ifelse(object$dist == "pe", "piecewise exponential", 
+                    object$dist)), " survival function\n", sep = "")
+    }
     if (object$dist.frail == "JSW") {
         if (uni) 
             cat("Univariate Jorgensen-Seshadri-Whitmore frailty model with\n", 
@@ -212,11 +264,13 @@ summary.extrafrail <- function (object, ...)
 	if(object$dist.frail=="JSW") aux.par=1
     if (length(object$coefficients) > 1) {
         if (object$dist == "np") {
+            if (nrow(tt) > 1 + aux.par) {
             cat("-------------------------------------------------------------------------\n")
             cat("Regression Coefficients\n")
             print(tt[-c(nrow(tt)-0:aux.par), , drop = FALSE])
             cat("---\n")
             cat("Signif. codes:  0 \"***\" 0.001 \"**\" 0.01 \"*\" 0.05 \".\" 0.1 \" \" 1\n")
+            }
             cat("-------------------------------------------------------------------------\n")
             cat("Frailty variance\n")
             print(tt[nrow(tt)-aux.par, 1:2, drop = FALSE])
@@ -253,7 +307,7 @@ summary.extrafrail <- function (object, ...)
             }
             cat("-------------------------------------------------------------------------\n")
             cat("Parameters of baseline distribution\n")
-            ss = ifelse(object$dist == "pe", length(object$par), 
+            ss = ifelse(object$dist == "pe", length(object$part), 
                 ifelse(object$dist == "exponential", 1, 2))
             print(tt[nrow(tt) - (ss:1+aux.par), 1:2, drop = FALSE])
             cat("-------------------------------------------------------------------------\n")
@@ -275,5 +329,10 @@ summary.extrafrail <- function (object, ...)
         cat("-------------------------------------------------------------------------\n")
     }
     cat(paste("Kendall's tau:", round(object$tau, 4)))
+    if (!is.null(object$logLik)) {
+        cat("\nLog-likelihood:", format(round(object$logLik, 4)))
+        if (object$dist == "np") 
+            cat(" (nonparametric baseline: profile log-likelihood; comparable only among models with the same baseline)")
+    }
     cat("\n---\n")
 }
